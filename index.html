@@ -28,7 +28,8 @@
   --gap:clamp(40px,6.5vw,112px);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{overscroll-behavior:none}
 body{background:var(--bg);color:var(--fg);font-family:var(--mono);line-height:1.5}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -43,9 +44,9 @@ button{font-family:var(--mono);color:inherit}
 .ph img{display:none}
 
 /* ============ HORIZONTAL TRAVERSE ============ */
-.viewport{position:fixed;inset:0;overflow:hidden;z-index:10}
-.track{position:absolute;top:0;left:0;height:100vh;display:flex;align-items:stretch;will-change:transform}
-.panel{height:100vh;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;
+.viewport{position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;overflow:hidden;z-index:10}
+.track{position:absolute;top:0;left:0;height:100vh;height:100svh;display:flex;align-items:stretch;will-change:transform}
+.panel{height:100vh;height:100svh;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;
   padding:var(--padT) var(--edge) var(--padB);border-right:1px solid var(--line);position:relative;overflow:hidden}
 
 /* ---- fixed chrome ---- */
@@ -100,7 +101,7 @@ button{font-family:var(--mono);color:inherit}
 .works-head h2{font-size:clamp(34px,4.6vw,68px);line-height:.92;text-transform:uppercase;font-weight:700;
   letter-spacing:-.045em;margin-bottom:26px}
 .works-head p{font-size:11.5px;color:var(--dim);line-height:1.95;max-width:36ch;hyphens:none;-webkit-hyphens:none}
-.col{--cp:clamp(30px,3.2vw,52px);width:clamp(370px,31vw,480px);flex:0 0 auto;
+.col{--cp:clamp(30px,3.2vw,52px);--cw:clamp(370px,31vw,480px);width:var(--cw);flex:0 0 auto;
   padding:var(--padT) var(--cp) var(--padB);display:flex;flex-direction:column;min-height:0;
   border:0;border-right:1px solid var(--line);cursor:pointer;background:none;text-align:left;
   transition:background .25s,opacity .3s}
@@ -113,7 +114,7 @@ button{font-family:var(--mono);color:inherit}
 .col h3{font-size:clamp(18px,1.7vw,24px);line-height:1.16;text-transform:uppercase;font-weight:700;
   letter-spacing:-.02em;margin-bottom:12px;min-height:2.32em;transition:color .2s}
 .col .cd{font-size:11px;line-height:1.7;color:var(--dim);min-height:3.4em;margin-bottom:18px;text-align:left}
-.col .ci{flex:1;min-height:110px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.col .ci{flex:1;min-height:110px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);aspect-ratio:2/3;align-self:center;max-width:100%;max-height:calc((var(--cw) - 2*var(--cp))*1.5);margin:auto 0}
 .col .ci img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .55s ease}
 .col .cm span:first-child{color:var(--fg)}
 .col .cm{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.14em;
@@ -364,7 +365,11 @@ button{font-family:var(--mono);color:inherit}
   /* work */
   .works-head{width:82vw;padding:var(--padT) 30px var(--padB) var(--edge)}
   .works-head h2{font-size:clamp(36px,11vw,54px)}
-  .col{--cp:22px;width:80vw}
+  .col{--cp:22px;--cw:80vw}
+  .col .rule{margin:10px 0 14px}
+  .col h3{font-size:min(3.8vw,16px);margin-bottom:8px;letter-spacing:-.03em}
+  .col .cd{font-size:10.5px;line-height:1.55;height:4.65em;overflow:hidden;margin-bottom:12px}
+  .col .cm{margin-top:14px}
   .col h3{font-size:19px}
   /* about */
   .about{width:auto;flex-direction:row;padding:0}
@@ -554,12 +559,12 @@ button{font-family:var(--mono);color:inherit}
 
 <script>
 const WORK=[
- {n:"01",t:"Multi-Page|Business Presentation",cat:"Presentation",d:"Editable decks for strategy, marketing and company reports.",cover:"assets/cover-01.webp",count:"75+ designs",year:"Nov 2024",note:"Envato curated"},
- {n:"02",t:"A4 Multi-Page Business|Print Documents",cat:"Documents",d:"Annual reports, handbooks and company profiles, built as editable A4 print files.",cover:"assets/cover-02.webp",count:"70+ documents",year:"Feb 2025",note:""},
+ {n:"01",t:"Business|Presentations",cat:"Presentation",d:"Editable decks for strategy, marketing and company reports.",cover:"assets/cover-01.webp",count:"75+ designs",year:"Nov 2024",note:"Envato curated"},
+ {n:"02",t:"A4 Business|Documents",cat:"Documents",d:"Annual reports, handbooks and company profiles, built as editable A4 print files.",cover:"assets/cover-02.webp",count:"70+ documents",year:"Feb 2025",note:""},
  {n:"03",t:"Social Media|Kit",cat:"Social",d:"Story, post and carousel sets that keep a brand consistent.",cover:"assets/cover-03.webp",count:"120+ sets",year:"May 2025",note:""},
  {n:"04",t:"3D Product|Mockups",cat:"Mockup",d:"Rendered 3D scenes with an editable PSD for product presentation.",cover:"assets/cover-04.webp",count:"350+ mockups · 3D + photo",year:"Aug 2025",note:"Art direction"},
  {n:"05",t:"Photo|Mockups",cat:"Mockup",d:"Real photography with smart objects, ready for apparel and branding.",cover:"assets/cover-05.webp",count:"Part of the 350+ mockups",year:"Nov 2025",note:"Shot + built"},
- {n:"06",t:"A4 Business|Stationery Suite",cat:"Stationery",d:"Invoices, letterheads and everyday documents for small businesses.",cover:"assets/cover-06.webp",count:"45+ items",year:"Feb 2026",note:""},
+ {n:"06",t:"A4 Business|Stationery",cat:"Stationery",d:"Invoices, letterheads and everyday documents for small businesses.",cover:"assets/cover-06.webp",count:"45+ items",year:"Feb 2026",note:""},
  {n:"07",t:"Business|Infographics",cat:"Infographic",d:"KPI dashboards, charts and roadmaps that make numbers readable.",cover:"assets/cover-07.webp",count:"170+ infographics",year:"May 2026",note:""},
  {n:"08",t:"Character IP|& Brand",cat:"Brand / IP",d:"405: an original street-culture IP with its own characters, brand, web and game.",cover:"assets/cover-08.webp",count:"3 outputs · Web, Video, Game",year:"2026 — now",note:"Own project"}];
 const plain=function(t){return t.replace("|"," ")};
@@ -617,12 +622,14 @@ function apply(){
     }
   }
 }
+let lastW=0,maxH=0;
 function measure(){
   desktop=true;
   if(!desktop){document.body.style.height="";track.style.transform="";pbase=[];pis.forEach(function(e){e.style.removeProperty("--p");e.style.removeProperty("--tx")});return;}
   pbase=pis.map(function(el){return el.offsetLeft+el.offsetParent.offsetLeft+el.offsetParent.offsetParent.offsetLeft});
   maxX=Math.max(0,track.scrollWidth-innerWidth);
-  document.body.style.height=(maxX+innerHeight)+"px";
+  maxH=Math.max(maxH,innerHeight);lastW=innerWidth;
+  document.body.style.height=(maxX+maxH)+"px";
   target=cur=Math.min(window.scrollY,maxX);
   apply();
 }
@@ -797,7 +804,7 @@ document.getElementById("close").addEventListener("click",function(e){e.stopProp
 
 measure();
 addEventListener("load",measure);
-let rt; addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(measure,160)});
+let rt; addEventListener("resize",function(){if(innerWidth===lastW)return;maxH=0;clearTimeout(rt);rt=setTimeout(measure,160)});
 
 /* achievement photos — click to enlarge */
 (function(){
